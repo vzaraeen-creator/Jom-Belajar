@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jom Belajar! - Game Interaktif</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap');
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:0;font-family:'Fredoka','Comic Sans MS',sans-serif;background:linear-gradient(180deg,#6EC6FF 0%,#B3E5FC 56%,#A5D6A7 56%,#81C784 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;overflow-x:hidden;overflow-y:auto}
+.cloud{position:fixed;background:#fff;border-radius:50px;opacity:.85;z-index:0;animation:floatCloud 25s linear infinite;pointer-events:none}
+.cloud:after,.cloud:before{content:'';position:absolute;background:#fff;border-radius:50%}
+.c1{width:120px;height:40px;top:8%;left:-150px}.c1:before{width:50px;height:50px;top:-25px;left:15px}.c1:after{width:40px;height:40px;top:-15px;left:55px}
+.c2{width:150px;height:50px;top:18%;left:-200px;animation-duration:35s;animation-delay:5s}.c2:before{width:65px;height:65px;top:-30px;left:20px}.c2:after{width:50px;height:50px;top:-20px;left:75px}
+@keyframes floatCloud{to{transform:translateX(120vw)}}
+.top-bar{width:100%;max-width:900px;display:flex;justify-content:space-between;align-items:center;padding:15px 20px;z-index:10}
+.score-box{background:#FFF9C4;border:4px solid #FBC02D;border-radius:30px;padding:8px 20px;font-size:1.4rem;font-weight:700;color:#F57F17;box-shadow:0 5px 0 #FBC02D;display:flex;align-items:center;gap:8px}
+.lang-switch{display:flex;background:white;border-radius:30px;padding:5px;border:4px solid #0288D1;box-shadow:0 5px 0 #0288D1}
+.lang-btn{border:0;background:transparent;padding:8px 18px;border-radius:22px;font-family:inherit;font-size:1.1rem;font-weight:700;cursor:pointer;color:#0288D1}
+.lang-btn.active{background:#0288D1;color:white}
+.game-container{background:rgba(255,255,255,.96);width:92%;max-width:820px;border-radius:30px;border:6px solid #FF9800;box-shadow:0 10px 0 #E65100,0 20px 30px #0003;padding:clamp(14px,3vw,25px);z-index:10;display:flex;flex-direction:column;align-items:center;text-align:center;margin:5px 0 35px;position:relative}
+.mode-tabs{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;justify-content:center}
+.mode-btn{background:#F3E5F5;border:3px solid #AB47BC;color:#6A1B9A;padding:9px 15px;border-radius:20px;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #AB47BC}
+.mode-btn.active{background:#AB47BC;color:white;transform:translateY(2px);box-shadow:0 2px 0 #6A1B9A}
+.mascot-area{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.mascot{font-size:3.2rem;animation:bounce 2s infinite;cursor:pointer}
+@keyframes bounce{50%{transform:translateY(-8px) rotate(5deg)}}
+.speech-bubble{background:#E1F5FE;border:3px solid #29B6F6;border-radius:20px;padding:10px 16px;font-size:1.15rem;color:#01579B;font-weight:600;cursor:pointer}
+.picture-card{background:#FFFDE7;border:5px dashed #FBC02D;border-radius:25px;width:190px;height:155px;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:10px 0 18px;cursor:pointer}
+.picture-emoji{font-size:5rem;line-height:1}.sound-hint{font-size:.9rem;color:#F57F17;margin-top:8px;font-weight:600}
+.slots-container{display:flex;gap:12px;margin-bottom:22px;justify-content:center}
+.syllable-slot{width:clamp(85px,20vw,120px);height:68px;background:#ECEFF1;border:4px dashed #90A4AE;border-radius:18px;display:flex;justify-content:center;align-items:center;font-size:1.8rem;font-weight:700;color:#37474F;cursor:pointer}
+.syllable-slot.filled{background:#C8E6C9;border:4px solid #43A047;color:#1B5E20;box-shadow:0 4px 0 #43A047;animation:pop .25s}
+@keyframes pop{from{transform:scale(.5)}to{transform:scale(1)}}
+.choices-container{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:650px}
+.choice-card{background:#FF7043;border:4px solid #D84315;box-shadow:0 5px 0 #D84315;color:white;border-radius:20px;padding:12px 22px;font-size:1.8rem;font-weight:700;cursor:pointer;min-width:95px}
+.choice-card:nth-child(2){background:#29B6F6;border-color:#0277BD;box-shadow:0 5px 0 #0277BD}
+.choice-card:nth-child(3){background:#AB47BC;border-color:#6A1B9A;box-shadow:0 5px 0 #6A1B9A}
+.choice-card:nth-child(4){background:#FFA726;border-color:#EF6C00;box-shadow:0 5px 0 #EF6C00}
+.choice-card.used{opacity:.3;pointer-events:none;transform:scale(.9)}
+.image-choice-card{background:#FFF9C4;border:4px solid #FBC02D;box-shadow:0 5px 0 #FBC02D;border-radius:22px;width:clamp(95px,25vw,140px);height:clamp(95px,25vw,140px);display:flex;justify-content:center;align-items:center;font-size:4rem;cursor:pointer}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-9px)}50%{transform:translateX(9px)}75%{transform:translateX(-9px)}}
+#reward-overlay{position:fixed;inset:0;background:#000a;display:none;flex-direction:column;justify-content:center;align-items:center;z-index:100;overflow:hidden}
+.reward-title{color:#FFEB3B;font-size:clamp(2rem,8vw,3rem);text-shadow:0 5px 0 #F57F17;margin-bottom:10px;animation:bounce 1s infinite}
+.reward-sub{color:white;font-size:1.2rem;text-align:center;padding:0 15px;margin-bottom:20px}
+.balloon{position:absolute;bottom:-120px;width:75px;height:90px;border-radius:50%;cursor:pointer;display:flex;justify-content:center;align-items:center;font-size:2rem;box-shadow:inset -10px -10px 20px #0002;animation:rise 4.5s ease-in forwards}
+.balloon:after{content:'';position:absolute;bottom:-25px;width:2px;height:25px;background:white}
+@keyframes rise{to{transform:translateY(-120vh)}}
+.next-btn{background:#66BB6A;border:4px solid #2E7D32;box-shadow:0 5px 0 #2E7D32;color:white;font-family:inherit;font-size:1.35rem;font-weight:700;padding:11px 30px;border-radius:30px;cursor:pointer;margin-top:20px;z-index:101}
+.word-panel{background:#FFF3E0;border:4px solid #FFB74D;border-radius:22px;padding:12px 28px;margin:12px 0 22px;cursor:pointer}
+#target-word-display{font-size:2.4rem;font-weight:700;color:#E65100}
+@media(max-width:420px){.top-bar{padding:12px}.score-box{font-size:1.15rem;padding:7px 13px}.lang-btn{padding:7px 12px;font-size:.95rem}.mascot{font-size:2.7rem}.speech-bubble{font-size:1rem;padding:8px 11px}.choice-card{font-size:1.45rem;padding:10px 16px;min-width:78px}}
+</style>
+</head>
+<body>
+<div class="cloud c1"></div><div class="cloud c2"></div>
+<div class="top-bar">
+ <div class="score-box">⭐ <span id="score">0</span></div>
+ <div class="lang-switch"><button class="lang-btn active" id="btn-ms" onclick="setLanguage('ms')">🇲🇾 BM</button><button class="lang-btn" id="btn-en" onclick="setLanguage('en')">🇬🇧 EN</button></div>
+</div>
+<main class="game-container" id="game-box">
+ <div class="mode-tabs">
+  <button class="mode-btn active" id="tab-syllable" onclick="setMode('syllable')">🧩 Susun Suku Kata</button>
+  <button class="mode-btn" id="tab-picture" onclick="setMode('picture')">🖼️ Teka Gambar</button>
+ </div>
+ <div class="mascot-area"><div class="mascot" onclick="speakPrompt()">🦁</div><div class="speech-bubble" id="prompt-text" onclick="speakPrompt()">Jom belajar!</div></div>
+ <section id="syllable-area" style="width:100%;display:flex;flex-direction:column;align-items:center">
+  <div class="picture-card" onclick="speakCurrentWord()"><div class="picture-emoji" id="target-emoji">📖</div><div class="sound-hint" id="sound-hint">🔊 Tekan gambar untuk dengar</div></div>
+  <div class="slots-container"><div class="syllable-slot" id="slot-0" onclick="clearSlot(0)">?</div><div class="syllable-slot" id="slot-1" onclick="clearSlot(1)">?</div></div>
+  <div class="choices-container" id="syllable-choices"></div>
+ </section>
+ <section id="picture-area" style="width:100%;display:none;flex-direction:column;align-items:center">
+  <div class="word-panel" onclick="speakCurrentWord()"><div id="target-word-display">BUKU</div><div class="sound-hint" id="sound-hint-2">🔊 Tekan perkataan untuk dengar</div></div>
+  <div class="choices-container" id="picture-choices"></div>
+ </section>
+</main>
+<div id="reward-overlay"><div class="reward-title" id="reward-title">SYABAS! 🎉</div><div class="reward-sub" id="reward-sub">Pecahkan belon untuk bintang bonus!</div><button class="next-btn" id="next-btn" onclick="closeReward()">Teruskan ▶</button></div>
+<script>
+const wordBank=[
+ {emoji:"📖",ms:{word:"BUKU",syl:["BU","KU"]},en:{word:"BOOK",syl:["BO","OK"]}},
+ {emoji:"👁️",ms:{word:"MATA",syl:["MA","TA"]},en:{word:"EYES",syl:["EY","ES"]}},
+ {emoji:"🦷",ms:{word:"GIGI",syl:["GI","GI"]},en:{word:"TOOTH",syl:["TOO","TH"]}},
+ {emoji:"⚽",ms:{word:"BOLA",syl:["BO","LA"]},en:{word:"BALL",syl:["BA","LL"]}},
+ {emoji:"🐱",ms:{word:"KUCING",syl:["KU","CING"]},en:{word:"KITTY",syl:["KIT","TY"]}},
+ {emoji:"🍎",ms:{word:"EPAL",syl:["E","PAL"]},en:{word:"APPLE",syl:["AP","PLE"]}},
+ {emoji:"🐟",ms:{word:"IKAN",syl:["I","KAN"]},en:{word:"FISH",syl:["FI","SH"]}},
+ {emoji:"🏠",ms:{word:"RUMAH",syl:["RU","MAH"]},en:{word:"HOUSE",syl:["HOU","SE"]}},
+ {emoji:"🦆",ms:{word:"ITIK",syl:["I","TIK"]},en:{word:"DUCK",syl:["DU","CK"]}},
+ {emoji:"🌸",ms:{word:"BUNGA",syl:["BU","NGA"]},en:{word:"FLOWER",syl:["FLOW","ER"]}},
+ {emoji:"🍌",ms:{word:"PISANG",syl:["PI","SANG"]},en:{word:"BANANA",syl:["BA","NANA"]}},
+ {emoji:"🚗",ms:{word:"KERETA",syl:["KE","RETA"]},en:{word:"CAR",syl:["C","AR"]}}
+];
+const decoys={ms:["SA","LI","MU","PA","TO","KE","DA","NI","SU","BA"],en:["CA","DO","SU","MI","PE","TR","ST","LO","RA","BI"]};
+let lang='ms',mode='syllable',score=0,streak=0,item=null,slots=[null,null],buttons=[],answerLocked=false;
+let audioCtx=null;
+function tone(freq,type,duration,delay=0){
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,audioCtx.currentTime+delay);g.gain.setValueAtTime(.16,audioCtx.currentTime+delay);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+delay+duration);o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+delay);o.stop(audioCtx.currentTime+delay+duration)}catch(e){}
+}
+function pop(){tone(520,'sine',.15)}
+function success(){[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,'triangle',i===3?.35:.15,i*.12))}
+function error(){tone(220,'sawtooth',.2);tone(180,'sawtooth',.25,.15)}
+function speak(text){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(text).toLowerCase());u.lang=lang==='ms'?'ms-MY':'en-US';u.rate=.82;u.pitch=1.15;window.speechSynthesis.speak(u)}
+function speakCurrentWord(){if(item)speak(item[lang].word)}
+function speakPrompt(){speak(document.getElementById('prompt-text').innerText)}
+function setLanguage(v){lang=v;document.getElementById('btn-ms').classList.toggle('active',v==='ms');document.getElementById('btn-en').classList.toggle('active',v==='en');updateText();loadQuestion()}
+function setMode(v){mode=v;document.getElementById('tab-syllable').classList.toggle('active',v==='syllable');document.getElementById('tab-picture').classList.toggle('active',v==='picture');document.getElementById('syllable-area').style.display=v==='syllable'?'flex':'none';document.getElementById('picture-area').style.display=v==='picture'?'flex':'none';updateText();loadQuestion()}
+function updateText(){
+ const ms=lang==='ms';
+ document.getElementById('tab-syllable').innerText=ms?'🧩 Susun Suku Kata':'🧩 Build the Word';
+ document.getElementById('tab-picture').innerText=ms?'🖼️ Teka Gambar':'🖼️ Match Picture';
+ document.getElementById('sound-hint').innerText=ms?'🔊 Tekan gambar untuk dengar':'🔊 Tap picture to listen';
+ document.getElementById('sound-hint-2').innerText=ms?'🔊 Tekan perkataan untuk dengar':'🔊 Tap word to listen';
+ document.getElementById('reward-title').innerText=ms?'SYABAS! 🎉':'AWESOME! 🎉';
+ document.getElementById('reward-sub').innerText=ms?'Pecahkan belon untuk bintang bonus!':'Pop the balloons for bonus stars!';
+ document.getElementById('next-btn').innerText=ms?'Teruskan ▶':'Continue ▶';
+ document.getElementById('prompt-text').innerText=mode==='syllable'?(ms?'Pilih dua suku kata yang betul!':'Tap the two matching parts!'):(ms?'Mana satu gambar yang betul?':'Which picture matches the word?');
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function loadQuestion(){
+ answerLocked=false;slots=[null,null];item=wordBank[Math.floor(Math.random()*wordBank.length)];
+ if(mode==='syllable'){
+  document.getElementById('target-emoji').innerText=item.emoji;renderSlots();
+  const options=[...item[lang].syl];while(options.length<4){const d=decoys[lang][Math.floor(Math.random()*decoys[lang].length)];if(!options.includes(d))options.push(d)}
+  const box=document.getElementById('syllable-choices');box.innerHTML='';buttons=[];
+  shuffle(options).forEach((s,i)=>{const b=document.createElement('button');b.className='choice-card';b.innerText=s;b.onclick=()=>selectSyllable(s,i);box.appendChild(b);buttons.push(b)});
+ }else{
+  document.getElementById('target-word-display').innerText=item[lang].word;
+  const choices=[item];while(choices.length<3){const r=wordBank[Math.floor(Math.random()*wordBank.length)];if(!choices.includes(r))choices.push(r)}
+  const box=document.getElementById('picture-choices');box.innerHTML='';
+  shuffle(choices).forEach(x=>{const c=document.createElement('button');c.className='image-choice-card';c.type='button';c.innerText=x.emoji;c.setAttribute('aria-label','Pilih gambar');c.onclick=()=>checkPicture(x,c);box.appendChild(c)});
+ }
+ setTimeout(()=>speak(item[lang].word),250);
+}
+function selectSyllable(s,i){if(answerLocked||slots.every(Boolean))return;pop();speak(s);const n=slots.findIndex(x=>x===null);slots[n]={text:s,index:i};buttons[i].classList.add('used');renderSlots();if(slots.every(Boolean))checkSyllables()}
+function clearSlot(i){if(answerLocked||!slots[i])return;pop();buttons[slots[i].index].classList.remove('used');slots[i]=null;renderSlots()}
+function renderSlots(){for(let i=0;i<2;i++){const e=document.getElementById('slot-'+i);e.innerText=slots[i]?slots[i].text:'?';e.classList.toggle('filled',!!slots[i])}}
+function checkSyllables(){const correct=item[lang].syl;const ok=slots[0].text===correct[0]&&slots[1].text===correct[1];if(ok)correctAnswer();else{error();const box=document.getElementById('game-box');box.classList.add('shake');setTimeout(()=>{box.classList.remove('shake');clearSlot(0);clearSlot(1)},450)}}
+function checkPicture(x,el){if(answerLocked)return;if(x===item){el.style.background='#C8E6C9';el.style.borderColor='#43A047';correctAnswer()}else{error();el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),400)}}
+function correctAnswer(){if(answerLocked)return;answerLocked=true;success();score+=10;streak++;document.getElementById('score').innerText=score;const word=item[lang].word;const praise=lang==='ms'?`Pandai! ${word}!`:`Great job! ${word}!`;document.getElementById('prompt-text').innerText=praise;speak(praise);setTimeout(()=>{if(streak%5===0)showReward();else{updateText();loadQuestion()}},1400)}
+function showReward(){const overlay=document.getElementById('reward-overlay');overlay.style.display='flex';const colors=['#FF5252','#FFEB3B','#69F0AE','#40C4FF','#E040FB','#FFAB40'];for(let i=0;i<12;i++)setTimeout(()=>{if(overlay.style.display!=='flex')return;const b=document.createElement('div');b.className='balloon';b.style.left=(Math.random()*85+5)+'vw';b.style.background=colors[Math.floor(Math.random()*colors.length)];b.innerText='⭐';b.onclick=()=>{pop();score+=5;document.getElementById('score').innerText=score;b.remove()};overlay.appendChild(b);setTimeout(()=>b.remove(),4600)},i*250)}
+function closeReward(){const overlay=document.getElementById('reward-overlay');overlay.style.display='none';overlay.querySelectorAll('.balloon').forEach(b=>b.remove());updateText();loadQuestion()}
+updateText();loadQuestion();
+</script>
+</body>
+</html>
